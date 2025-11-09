@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!-- Coding By CodingNepal - youtube.com/codingnepal -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Music Player | CodingNepal</title>
+
+  <!-- Keep existing resources only -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
+  <meta name="theme-color" content="#12121a" />
+</head>
+<body>
+  <div class="background">
+    <div class="bg-gradient"></div>
+    <div class="bg-blur"></div>
+  </div>
+
+  <div class="wrapper" role="region" aria-label="Music Player">
+    <div class="top-bar">
+      <button class="icon-btn" aria-label="Collapse" title="Collapse">
+        <i class="material-icons">expand_more</i>
+      </button>
+      <span class="now-playing" aria-live="polite">Now Playing</span>
+      <button class="icon-btn" aria-label="Options" title="Options">
+        <i class="material-icons">more_horiz</i>
+      </button>
+    </div>
+
+    <div class="img-area" aria-hidden="true">
+      <img src="" alt="">
+      <!-- soft vignette -->
+      <span class="art-overlay"></span>
+    </div>
+
+    <div class="song-details">
+      <p class="name" aria-live="polite"></p>
+      <p class="artist" aria-live="polite"></p>
+    </div>
+
+    <div class="progress-area" role="slider" aria-valuemin="0" aria-valuemax="100" aria-label="Seek">
+      <div class="progress-bar">
+        <audio id="main-audio" src="" preload="metadata"></audio>
+      </div>
+      <div class="song-timer" aria-hidden="true">
+        <span class="current-time">0:00</span>
+        <span class="max-duration">0:00</span>
+      </div>
+    </div>
+
+    <div class="controls" role="group" aria-label="Playback Controls">
+      <button id="repeat-plist" class="icon-btn" title="Playlist looped" aria-label="Repeat">
+        <i class="material-icons">repeat</i>
+      </button>
+
+      <button id="prev" class="icon-btn" aria-label="Previous">
+        <i class="material-icons">skip_previous</i>
+      </button>
+
+      <button class="play-pause" aria-label="Play/Pause">
+        <i class="material-icons play">play_arrow</i>
+      </button>
+
+      <button id="next" class="icon-btn" aria-label="Next">
+        <i class="material-icons">skip_next</i>
+      </button>
+
+      <button id="more-music" class="icon-btn" aria-controls="playlist" aria-expanded="false" aria-label="Toggle playlist">
+        <i class="material-icons">queue_music</i>
+      </button>
+    </div>
+
+    <div class="music-list" id="playlist" aria-hidden="true">
+      <div class="header">
+        <div class="row">
+          <i class="list material-icons" aria-hidden="true">queue_music</i>
+          <span>Music List</span>
+        </div>
+        <button id="close" class="icon-btn" aria-label="Close playlist">
+          <i class="material-icons">close</i>
+        </button>
+      </div>
+      <ul role="list">
+        <!-- li items injected by JS -->
+      </ul>
+      <div class="drag-handle" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- Keep your scripts -->
+  <script src="js/music-list.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
